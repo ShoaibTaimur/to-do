@@ -32,41 +32,6 @@ A beginner-friendly Java web application for managing tasks. The project uses JS
 #### Task Added in List
 ![Task Added in List](Screenshots/Task_added_list.png)
 
-## Project Structure
-
-```text
-.
-├── Dockerfile
-├── docker-compose.yml
-├── run-docker.sh
-├── ojdbc17.jar
-├── sql
-│   └── oracle_tasks.sql
-├── src
-│   └── main
-│       ├── java
-│       │   └── com
-│       │       └── todo
-│       │           ├── controller
-│       │           │   ├── AddTaskServlet.java
-│       │           │   ├── DeleteTaskServlet.java
-│       │           │   └── UpdateTaskServlet.java
-│       │           ├── model
-│       │           │   ├── Task.java
-│       │           │   └── TaskDAO.java
-│       │           └── util
-│       │               └── DBConnection.java
-│       └── webapp
-│           ├── index.jsp
-│           ├── list.jsp
-│           └── WEB-INF
-│               └── web.xml
-└── Screenshots
-    ├── Add_Task.png
-    ├── Task_added_list.png
-    └── Task_list.png
-```
-
 ## What Each File Does
 
 ### `sql/oracle_tasks.sql`
@@ -196,4 +161,3 @@ It:
 - Runs the SQL setup script
 - Builds the app image
 - Starts the Tomcat container
-
