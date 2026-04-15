@@ -1,0 +1,45 @@
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: todo-oracle
+    environment:
+      ORACLE_PASSWORD: oracle_password
+      APP_USER: todo_user
+      APP_USER_PASSWORD: todo_password
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  oracle-init:
+    image: gvenzl/oracle-xe:21-slim
+    depends_on:
+      oracle:
+        condition: service_healthy
+    volumes:
+      - ./sql:/sql:ro
+    entrypoint: ["bash", "-lc"]
+    command: >
+      "sqlplus -s todo_user/todo_password@oracle:1521/XEPDB1 @/sql/oracle_tasks.sql"
+    restart: "no"
+
+  app:
+    build: .
+    container_name: todo-app
+    depends_on:
+      oracle-init:
+        condition: service_completed_successfully
+    environment:
+      TODO_DB_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      TODO_DB_USERNAME: todo_user
+      TODO_DB_PASSWORD: todo_password
+    ports:
+      - "8080:8080"
+
+volumes:
+  oracle-data:

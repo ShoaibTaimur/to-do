@@ -1,0 +1,28 @@
+# Java build output
+target/
+build/
+out/
+*.class
+
+# IDE/project metadata
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Local Codex workspace metadata
+.codex
+
+# Accidental empty/local scratch file
+as
+
+# Docker/local runtime files
+*.pid
